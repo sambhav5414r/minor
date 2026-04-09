@@ -1,0 +1,115 @@
+@if (isLoading) {
+<app-loading-spinner></app-loading-spinner>
+}
+<section
+  class="container flex-grow mx-auto max-w-[1200px] border-b py-5 lg:flex lg:flex-row lg:py-10"
+>
+  <app-sidebar [userInfo]="userInfo"></app-sidebar>
+  <!-- form  -->
+  <section class="container mx-auto my-3 flex w-full flex-col gap-3 px-4">
+    <div class="py-5 w-full">
+      <div class="w-full">
+        <h2>Avatar image</h2>
+        <div
+          class="mx-auto mb-5 flex flex-col items-center gap-4 bg-neutral-100 py-6 lg:mx-0 lg:flex-row lg:justify-start lg:px-5"
+        >
+          <img
+            class="h-24 w-24 rounded-full object-cover ring-2 ring-violet-900"
+            [src]="userInfo.image"
+            [alt]="userForm.get('fullName')?.value"
+          />
+
+          <div class="flex flex-row items-center gap-3">
+            <label class="block cursor-pointer">
+              <span class="sr-only">Choose profile photo</span>
+              <input
+                type="file"
+                class="hidden"
+                (change)="onFileChange($event)"
+              />
+              <span class="rounded bg-amber-400 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">
+                Choose Photo
+              </span>
+            </label>
+            @if (userInfo.image && !userInfo.image.includes('uxwing')) {
+            <button
+              type="button"
+              (click)="removePhoto()"
+              class="rounded border border-red-500 px-4 py-2 text-sm text-red-500 hover:bg-red-50"
+            >
+              Remove
+            </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <form
+        [formGroup]="userForm"
+        (ngSubmit)="onSubmit()"
+        class="flex w-full flex-col gap-3"
+      >
+        <div class="flex w-full flex-col">
+          <label class="flex" for="fullName"
+            >Full Name<span
+              class="block text-sm font-medium text-slate-700 after:ml-0.5 after:text-red-500 after:content-['*']"
+            ></span
+          ></label>
+          <input
+            formControlName="fullName"
+            class="w-full border px-4 py-2 lg:w-1/2"
+            type="text"
+            placeholder="Sarah"
+          />
+        </div>
+
+        <div class="flex w-full flex-col">
+          <label class="flex" for="email"
+            >Email<span
+              class="block text-sm font-medium text-slate-700 after:ml-0.5 after:text-red-500 after:content-['*']"
+            ></span
+          ></label>
+          <input
+            formControlName="email"
+            class="w-full border px-4 py-2 lg:w-1/2"
+            type="email"
+            placeholder="John@example.com"
+          />
+        </div>
+        <div class="flex w-full flex-col">
+          <label class="flex" for="username">
+            Username
+            <span
+              class="block text-sm font-medium text-slate-700 after:ml-0.5 after:text-red-500 after:content-['*']"
+            ></span>
+          </label>
+          <input
+            formControlName="username"
+            class="w-full border px-4 py-2 lg:w-1/2"
+            type="text"
+          />
+        </div>
+        <div class="flex w-full flex-col">
+          <label class="flex" for="phone">
+            Phone
+            <span
+              class="block text-sm font-medium text-slate-700 after:ml-0.5 after:text-red-500 after:content-['*']"
+            ></span>
+          </label>
+          <input
+            formControlName="phone"
+            class="w-full border px-4 py-2 lg:w-1/2"
+            type="text"
+          />
+        </div>
+        <button
+          type="submit"
+          class="mt-4 w-40 bg-violet-900 px-4 py-2 text-white"
+        >
+          Save changes
+        </button>
+      </form>
+    </div>
+  </section>
+  <!-- /form  -->
+</section>

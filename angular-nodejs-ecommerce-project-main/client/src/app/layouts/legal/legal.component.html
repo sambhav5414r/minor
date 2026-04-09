@@ -1,0 +1,279 @@
+<div class="min-h-screen bg-gray-50 py-10">
+  <div class="mx-auto max-w-[1200px] px-5">
+    
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <h1 class="text-4xl font-bold text-violet-900">Information Center</h1>
+      <p class="mt-3 text-gray-600">Find answers, documentation, and support resources</p>
+    </div>
+
+    <!-- Content Cards -->
+    <div class="rounded-2xl bg-white p-8 shadow-xl">
+      
+      <!-- Terms -->
+      <div *ngIf="pageType === 'terms'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Terms of Service</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Welcome to our e-commerce platform. By accessing and using this website, you agree to be bound by the following terms and conditions.</p>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">1. Acceptance of Terms</h3><p class="mt-2">By using this website, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">2. Account Registration</h3><p class="mt-2">You agree to provide accurate and complete information when creating an account.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">3. Product Information</h3><p class="mt-2">We strive to provide accurate product descriptions, pricing, and images.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">4. User Conduct</h3><p class="mt-2">You agree not to use the website for any unlawful purpose.</p></div>
+        </div>
+      </div>
+
+      <!-- Conditions -->
+      <div *ngIf="pageType === 'conditions'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Terms and Conditions</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>These terms and conditions outline the rules and regulations for the use of our e-commerce platform.</p>
+          <div class="rounded-lg bg-amber-50 p-4"><h3 class="font-semibold text-amber-800">1. Order Placement</h3><p class="mt-2">By placing an order, you make an offer to purchase products at the listed price.</p></div>
+          <div class="rounded-lg bg-amber-50 p-4"><h3 class="font-semibold text-amber-800">2. Pricing and Payment</h3><p class="mt-2">All prices are in USD. Payment must be made in full at the time of order.</p></div>
+          <div class="rounded-lg bg-amber-50 p-4"><h3 class="font-semibold text-amber-800">3. Shipping and Delivery</h3><p class="mt-2">Delivery times are estimates. Free shipping applies to orders over $200.</p></div>
+          <div class="rounded-lg bg-amber-50 p-4"><h3 class="font-semibold text-amber-800">4. Returns and Refunds</h3><p class="mt-2">Products may be returned within 30 days of delivery in original condition.</p></div>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div *ngIf="pageType === 'privacy'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Privacy Policy</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Your privacy is important to us. This policy explains how we collect, use, and protect your personal information.</p>
+          <div class="rounded-lg bg-green-50 p-4"><h3 class="font-semibold text-green-800">1. Information We Collect</h3><p class="mt-2">We collect personal information such as name, email, phone number, and shipping address.</p></div>
+          <div class="rounded-lg bg-green-50 p-4"><h3 class="font-semibold text-green-800">2. How We Use Your Information</h3><p class="mt-2">Your information is used to process orders and provide customer support.</p></div>
+          <div class="rounded-lg bg-green-50 p-4"><h3 class="font-semibold text-green-800">3. Data Protection</h3><p class="mt-2">We implement industry-standard security measures to protect your personal data.</p></div>
+          <div class="rounded-lg bg-green-50 p-4"><h3 class="font-semibold text-green-800">4. Cookies</h3><p class="mt-2">We use cookies to enhance your browsing experience.</p></div>
+        </div>
+      </div>
+
+      <!-- License -->
+      <div *ngIf="pageType === 'license'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">License Information</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>This section outlines the licensing terms for the use of our platform.</p>
+          <div class="rounded-lg bg-blue-50 p-4"><h3 class="font-semibold text-blue-800">1. Software License</h3><p class="mt-2">Our e-commerce platform is proprietary software licensed to you for personal and commercial use.</p></div>
+          <div class="rounded-lg bg-blue-50 p-4"><h3 class="font-semibold text-blue-800">2. Product Images and Content</h3><p class="mt-2">All product images and content on this website are copyrighted.</p></div>
+          <div class="rounded-lg bg-blue-50 p-4"><h3 class="font-semibold text-blue-800">3. Third-Party Libraries</h3><p class="mt-2">Our platform uses various open-source libraries, each with their own licenses.</p></div>
+          <div class="rounded-lg bg-blue-50 p-4"><h3 class="font-semibold text-blue-800">4. Trademark</h3><p class="mt-2">All company logos and trademarks are the property of our company.</p></div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div *ngIf="pageType === 'pricing'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Pricing Information</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Our pricing plans are designed to meet the needs of businesses of all sizes.</p>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-xl border-2 border-violet-900 p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <h3 class="text-xl font-bold text-violet-900">Basic</h3>
+              <p class="my-4 text-3xl font-bold">$29<span class="text-sm font-normal">/month</span></p>
+              <ul class="mb-6 space-y-2 text-left text-sm"><li>Up to 100 products</li><li>Basic analytics</li><li>Email support</li></ul>
+              <button class="w-full rounded-lg bg-violet-900 py-2 text-white transition-colors hover:bg-violet-700">Get Started</button>
+            </div>
+            <div class="rounded-xl border-2 border-amber-400 p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <div class="mb-2 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-black">POPULAR</div>
+              <h3 class="text-xl font-bold text-violet-900">Professional</h3>
+              <p class="my-4 text-3xl font-bold">$79<span class="text-sm font-normal">/month</span></p>
+              <ul class="mb-6 space-y-2 text-left text-sm"><li>Up to 1000 products</li><li>Advanced analytics</li><li>Priority support</li><li>Custom domain</li></ul>
+              <button class="w-full rounded-lg bg-amber-400 py-2 text-black transition-colors hover:bg-amber-300">Get Started</button>
+            </div>
+            <div class="rounded-xl border-2 border-violet-900 p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <h3 class="text-xl font-bold text-violet-900">Enterprise</h3>
+              <p class="my-4 text-3xl font-bold">$199<span class="text-sm font-normal">/month</span></p>
+              <ul class="mb-6 space-y-2 text-left text-sm"><li>Unlimited products</li><li>Full analytics suite</li><li>24/7 dedicated support</li><li>Custom solutions</li></ul>
+              <button class="w-full rounded-lg bg-violet-900 py-2 text-white transition-colors hover:bg-violet-700">Contact Us</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Docs -->
+      <div *ngIf="pageType === 'docs'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Documentation</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Find comprehensive guides and tutorials to help you get the most out of our platform.</p>
+          <div class="grid gap-4 md:grid-cols-2">
+            <a href="#" class="flex items-start gap-4 rounded-lg bg-violet-50 p-4 transition-all duration-300 hover:scale-105 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-violet-900 text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg></div>
+              <div><h3 class="font-semibold text-violet-900">Getting Started</h3><p class="text-sm">Learn the basics of setting up your store</p></div>
+            </a>
+            <a href="#" class="flex items-start gap-4 rounded-lg bg-violet-50 p-4 transition-all duration-300 hover:scale-105 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-violet-900 text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg></div>
+              <div><h3 class="font-semibold text-violet-900">Product Management</h3><p class="text-sm">How to add and manage your products</p></div>
+            </a>
+            <a href="#" class="flex items-start gap-4 rounded-lg bg-violet-50 p-4 transition-all duration-300 hover:scale-105 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-violet-900 text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg></div>
+              <div><h3 class="font-semibold text-violet-900">Payment Setup</h3><p class="text-sm">Configure payment gateways</p></div>
+            </a>
+            <a href="#" class="flex items-start gap-4 rounded-lg bg-violet-50 p-4 transition-all duration-300 hover:scale-105 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-violet-900 text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></div>
+              <div><h3 class="font-semibold text-violet-900">Account Security</h3><p class="text-sm">Best practices for account safety</p></div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audition -->
+      <div *ngIf="pageType === 'audition'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Audition Information</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Learn about our audition process and how to become a seller on our platform.</p>
+          <div class="rounded-xl bg-gradient-to-r from-violet-900 to-violet-700 p-6 text-white">
+            <h3 class="mb-4 text-xl font-bold">Become a Seller</h3>
+            <p class="mb-4">Join thousands of sellers on our platform and reach millions of customers worldwide.</p>
+            <button class="rounded-lg bg-white px-6 py-2 font-semibold text-violet-900 transition-colors hover:bg-gray-100">Apply Now</button>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-lg bg-gray-50 p-4"><h4 class="font-semibold text-violet-900">Step 1: Application</h4><p class="mt-2 text-sm">Fill out our seller application form.</p></div>
+            <div class="rounded-lg bg-gray-50 p-4"><h4 class="font-semibold text-violet-900">Step 2: Review</h4><p class="mt-2 text-sm">Our team will review within 2-3 days.</p></div>
+            <div class="rounded-lg bg-gray-50 p-4"><h4 class="font-semibold text-violet-900">Step 3: Verification</h4><p class="mt-2 text-sm">Complete identity verification.</p></div>
+            <div class="rounded-lg bg-gray-50 p-4"><h4 class="font-semibold text-violet-900">Step 4: Launch</h4><p class="mt-2 text-sm">Start listing products!</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Art Status -->
+      <div *ngIf="pageType === 'art-status'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Artist Program Status</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Track your application status and learn about our exclusive artist programs.</p>
+          <div class="rounded-xl border-2 border-violet-900 bg-violet-50 p-6">
+            <h3 class="mb-4 text-lg font-semibold text-violet-900">Your Artist Dashboard</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm">
+                <span class="font-medium">Application Status</span>
+                <span class="rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">Approved</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm">
+                <span class="font-medium">Artist Tier</span>
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-700">Gold Artist</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm">
+                <span class="font-medium">Total Sales</span>
+                <span class="font-bold text-violet-900">$12,450</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-lg bg-amber-50 p-4">
+            <h3 class="font-semibold text-amber-800">Upgrade Your Status</h3>
+            <p class="mt-2 text-sm">Reach $25,000 in sales to unlock Platinum Artist benefits!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing -->
+      <div *ngIf="pageType === 'marketing'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Marketing Tools</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Powerful marketing tools to help you grow your business.</p>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-gradient-to-br from-violet-500 to-violet-700 p-6 text-white">
+              <h3 class="mb-2 font-bold">Email Campaigns</h3>
+              <p class="text-sm opacity-90">Create and send targeted email campaigns.</p>
+            </div>
+            <div class="rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 p-6 text-black">
+              <h3 class="mb-2 font-bold">Social Media</h3>
+              <p class="text-sm opacity-90">Integrate with social platforms.</p>
+            </div>
+            <div class="rounded-xl bg-gradient-to-br from-green-500 to-green-600 p-6 text-white">
+              <h3 class="mb-2 font-bold">SEO Optimization</h3>
+              <p class="text-sm opacity-90">Improve your search rankings.</p>
+            </div>
+            <div class="rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white">
+              <h3 class="mb-2 font-bold">Discount Codes</h3>
+              <p class="text-sm opacity-90">Create custom promo codes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commerce -->
+      <div *ngIf="pageType === 'commerce'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">E-Commerce Features</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Everything you need to run a successful online store.</p>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 rounded-lg bg-violet-50 p-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-900 text-white">1</div>
+              <div><h4 class="font-semibold text-violet-900">Product Catalog</h4><p class="text-sm">Unlimited products with variants</p></div>
+            </div>
+            <div class="flex items-center gap-4 rounded-lg bg-violet-50 p-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-900 text-white">2</div>
+              <div><h4 class="font-semibold text-violet-900">Secure Checkout</h4><p class="text-sm">PCI-compliant payment processing</p></div>
+            </div>
+            <div class="flex items-center gap-4 rounded-lg bg-violet-50 p-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-900 text-white">3</div>
+              <div><h4 class="font-semibold text-violet-900">Inventory Management</h4><p class="text-sm">Real-time stock tracking</p></div>
+            </div>
+            <div class="flex items-center gap-4 rounded-lg bg-violet-50 p-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-900 text-white">4</div>
+              <div><h4 class="font-semibold text-violet-900">Order Management</h4><p class="text-sm">Streamlined fulfillment process</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div *ngIf="pageType === 'analytics'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Analytics Dashboard</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Track your store performance with detailed analytics.</p>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-xl border-2 border-violet-900 p-6 text-center">
+              <p class="text-3xl font-bold text-violet-900">2,450</p>
+              <p class="text-sm">Total Visitors</p>
+            </div>
+            <div class="rounded-xl border-2 border-violet-900 p-6 text-center">
+              <p class="text-3xl font-bold text-violet-900">$18,500</p>
+              <p class="text-sm">Revenue</p>
+            </div>
+            <div class="rounded-xl border-2 border-violet-900 p-6 text-center">
+              <p class="text-3xl font-bold text-violet-900">3.2%</p>
+              <p class="text-sm">Conversion Rate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merchandise -->
+      <div *ngIf="pageType === 'merchandise'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Merchandise Management</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Tools to manage your merchandise efficiently.</p>
+          <div class="rounded-xl bg-gradient-to-r from-violet-900 to-violet-700 p-6 text-white">
+            <h3 class="mb-4 text-xl font-bold">Inventory at a Glance</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="flex justify-between rounded-lg bg-white/20 p-3"><span>Total Products</span><span class="font-bold">156</span></div>
+              <div class="flex justify-between rounded-lg bg-white/20 p-3"><span>In Stock</span><span class="font-bold">142</span></div>
+              <div class="flex justify-between rounded-lg bg-white/20 p-3"><span>Low Stock</span><span class="font-bold text-amber-300">8</span></div>
+              <div class="flex justify-between rounded-lg bg-white/20 p-3"><span>Out of Stock</span><span class="font-bold text-red-300">6</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div *ngIf="pageType === 'contact'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Contact Us Terms</h2>
+        <div class="space-y-4 text-gray-600">
+          <p>Welcome to our Contact Us page. By reaching out to us, you agree to the following terms.</p>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">1. Inquiry Purpose</h3><p class="mt-2">Please use our contact form for legitimate business inquiries only.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">2. Response Time</h3><p class="mt-2">We aim to respond to all inquiries within 24-48 business hours.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">3. Privacy</h3><p class="mt-2">Your personal information is kept confidential and used only to respond to your inquiry.</p></div>
+          <div class="rounded-lg bg-violet-50 p-4"><h3 class="font-semibold text-violet-900">4. Misuse</h3><p class="mt-2">Any misuse of the contact form may result in blocking future communications.</p></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Home -->
+    <div class="mt-10 text-center">
+      <a href="/home" class="inline-flex items-center gap-2 rounded-lg bg-violet-900 px-6 py-3 text-white transition-all duration-300 hover:bg-violet-700 hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+</div>
+

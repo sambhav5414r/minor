@@ -1,0 +1,121 @@
+<div class="container mx-auto max-w-[1200px] px-5 py-10">
+  <!-- Breadcrumbs -->
+  <nav class="mb-8">
+    <ul class="flex items-center text-sm text-gray-500">
+      <li class="flex items-center">
+        <a routerLink="/" class="hover:text-violet-900">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 mr-1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.5c0 .414.168.81.465 1.09l7.5 5.25c.21.147.47.147.676 0l7.5-5.25a1.125 1.125 0 00.465-1.09V9.75" />
+          </svg>
+          Home
+        </a>
+      </li>
+      <li class="mx-2">></li>
+      <li class="flex items-center">
+        <a routerLink="/profile" class="hover:text-violet-900">Account</a>
+      </li>
+      <li class="mx-2">></li>
+      <li>Payment Methods</li>
+    </ul>
+  </nav>
+
+  <div class="flex flex-col lg:flex-row gap-8">
+    <!-- Main Content -->
+    <div class="flex-1">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-2xl font-bold text-gray-900">Payment Methods</h1>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="border py-5 shadow-md">
+            <div class="flex justify-between px-4 pb-5">
+              <p class="font-bold">Personal Profile</p>
+              <a class="text-sm text-violet-900" routerLink="/profile/edit">Edit</a>
+            </div>
+            <div class="px-4">
+              <p>sahaj thummar</p>
+              <p>sahaj&#64;gmail.com</p>
+            </div>
+          </div>
+          <div class="border py-5 shadow-md">
+            <div class="flex justify-between px-4 pb-5">
+              <p class="font-bold">Shipping Address</p>
+              <a class="text-sm text-violet-900" routerLink="/profile/address">Edit</a>
+            </div>
+            <div class="px-4">
+              <p>sahaj thummar</p>
+              <p>sahaj&#64;gmail.com</p>
+            </div>
+          </div>
+          <div class="border py-5 shadow-md">
+            <div class="flex justify-between px-4 pb-5">
+              <p class="font-bold">Billing Address</p>
+              <a class="text-sm text-violet-900" href="#">Edit</a>
+            </div>
+            <div class="px-4">
+              <p>sahaj thummar</p>
+              <p>sahaj&#64;gmail.com</p>
+            </div>
+          </div>
+        </section>
+        <button class="bg-amber-400 hover:bg-amber-500 text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 shadow-md w-full md:w-auto">
+          + Add Payment Method
+        </button>
+      </div>
+
+      @if (paymentMethods.length === 0) {
+        <div class="text-center py-16 bg-gray-50 rounded-xl border-2 border-dashed border-gray-300">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-16 w-16 mx-auto mb-4 text-gray-400">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+          </svg>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">No payment methods</h3>
+          <p class="text-gray-500 mb-6">Add a payment method to start shopping securely.</p>
+          <button class="bg-violet-900 hover:bg-violet-800 text-white px-8 py-3 rounded-lg font-medium">
+            Add Payment Method
+          </button>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (method of paymentMethods; track trackByFn($index, method)) {
+            <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-6">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center">
+                  <img [src]="'../../../assets/images/' + method.icon" [alt]="method.type" class="h-12 w-auto mr-3">
+                  <div>
+                    <h3 class="font-semibold text-gray-900">{{method.type}}</h3>
+                    <p class="text-sm text-gray-500">**** **** **** {{method.last4}}</p>
+                  </div>
+                </div>
+                @if (method.isDefault) {
+                  <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">Default</span>
+                }
+              </div>
+              
+              <!-- Expiry -->
+              @if (method.expiry) {
+                <div class="mb-4">
+                  <p class="text-sm text-gray-500">Expires {{method.expiry}}</p>
+                </div>
+              }
+              
+              <!-- Actions -->
+              <div class="flex items-center gap-3 pt-4 border-t">
+                @if (!method.isDefault) {
+                  <button (click)="setDefault(method.id)" class="text-sm text-violet-900 hover:text-violet-700 font-medium transition-colors">
+                    Set as default
+                  </button>
+                }
+                <button class="text-sm text-gray-500 hover:text-gray-700 transition-colors ml-auto">
+                  Edit
+                </button>
+                <button (click)="deleteMethod(method.id)" class="text-sm text-red-500 hover:text-red-700 transition-colors">
+                  Remove
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+

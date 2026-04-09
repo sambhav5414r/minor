@@ -1,0 +1,332 @@
+<!-- Nav bar -->
+<!-- hidden on small devices -->
+<nav class="relative bg-violet-900">
+  <div class="mx-auto hidden h-12 w-full max-w-[1200px] items-center md:flex">
+    <!-- @click="desktopMenuOpen = ! desktopMenuOpen" -->
+    <button
+      (click)="toggleMenu()"
+      class="ml-5 flex h-full w-40 cursor-pointer items-center justify-center bg-amber-400"
+    >
+      <div class="flex justify-around" href="#">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="mx-1 h-6 w-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+          />
+        </svg>
+
+        All categories
+      </div>
+    </button>
+
+    <div class="mx-7 flex gap-8">
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="/"
+        >Home</a
+      >
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="catalog"
+        >Catalog</a
+      >
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="about-us"
+        >About Us</a
+      >
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="contact-us"
+        >Contact Us</a
+      >
+    </div>
+    @if (!islogin()) {
+
+    <div class="ml-auto flex gap-4 px-5">
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="login"
+        >Login</a
+      >
+
+      <span class="text-white">&#124;</span>
+
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="signup"
+        >Sign Up</a
+      >
+    </div>
+    } @else {
+    <div class="ml-auto flex gap-4 px-5">
+      <a
+        class="font-light text-white duration-100 hover:text-yellow-400 hover:underline"
+        routerLink="#"
+        (click)="logout()"
+        >Logout</a
+      >
+    </div>
+
+    }
+  </div>
+</nav>
+<!-- /Nav bar -->
+
+@if (toggleBurgerMenu) {
+
+<!-- Menu  -->
+<!-- x-show="desktopMenuOpen" @click.outside="desktopMenuOpen = false" -->
+<section
+  class="absolute left-0 right-0 z-10 w-full border-b border-r border-l bg-white"
+>
+  <div class="mx-auto flex max-w-[1200px] py-10">
+    <div class="w-[300px] border-r">
+      <ul class="px-5">
+
+        <li>
+          <button
+            (click)="navigateToCategory('Bedroom', $event)"
+            class="flex w-full items-center gap-2 bg-amber-400 py-2 px-3 hover:scale-110 transition-all duration-200 active:bg-blue-900"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/bed.svg"
+              alt="Bedroom icon"
+            />
+            Bedroom
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+
+
+        <li>
+          <button
+            (click)="navigateToCategory('Matrass', $event)"
+            class="flex w-full items-center gap-2 py-2 px-3 hover:bg-neutral-100 hover:scale-105 transition-all duration-200 active:bg-amber-400"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/sleep.svg"
+              alt="matrass icon"
+            />
+            Matrass
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+
+
+        <li>
+          <button
+            (click)="navigateToCategory('Outdoor', $event)"
+            class="flex w-full items-center gap-2 py-2 px-3 hover:bg-neutral-100 hover:scale-105 transition-all duration-200 active:bg-amber-400"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/outdoor.svg"
+              alt="outdoor icon"
+            />
+            Outdoor
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+
+        <li>
+          <button
+            (click)="navigateToCategory('Sofa', $event)"
+            class="flex w-full items-center gap-2 py-2 px-3 hover:bg-neutral-100 hover:scale-105 transition-all duration-200 active:bg-amber-400"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/sofa.svg"
+              alt="Sofa icon"
+            />
+            Sofa
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+
+        <li>
+          <button
+            (click)="navigateToCategory('Kitchen', $event)"
+            class="flex w-full items-center gap-2 py-2 px-3 hover:bg-neutral-100 hover:scale-105 transition-all duration-200 active:bg-amber-400"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/kitchen.svg"
+              alt="Kitchen icon"
+            />
+            Kitchen
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+
+        <li>
+          <button
+            (click)="navigateToCategory('Living room', $event)"
+            class="flex w-full items-center gap-2 py-2 px-3 hover:bg-neutral-100 hover:scale-105 transition-all duration-200 active:bg-amber-400"
+          >
+            <img
+              width="15px"
+              height="15px"
+              src="/assets/images/food.svg"
+              alt="Living room icon"
+            />
+            Living room
+            <span class="ml-auto"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex w-full justify-between">
+      <div class="flex gap-6">
+        <div class="mx-5">
+          <p class="font-medium text-gray-500">BEDS</p>
+<ul class="text-sm leading-8">
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Italian bed</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Queen-size bed</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Wooden craft bed</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">King-size bed</button></li>
+          </ul>
+        </div>
+
+        <div class="mx-5">
+          <p class="font-medium text-gray-500">LAMPS</p>
+<ul class="text-sm leading-8">
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Italian Purple Lamp</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">APEX Lamp</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">PIXAR lamp</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Ambient Nightlamp</button></li>
+          </ul>
+        </div>
+
+        <div class="mx-5">
+          <p class="font-medium text-gray-500">BEDSIDE TABLES</p>
+<ul class="text-sm leading-8">
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Purple Table</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Easy Bedside</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Soft Table</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Craft Table</button></li>
+          </ul>
+        </div>
+
+        <div class="mx-5">
+          <p class="font-medium text-gray-500">SPECIAL</p>
+<ul class="text-sm leading-8">
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Humidifier</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Bed Cleaner</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Vacuum Cleaner</button></li>
+            <li><button class="block w-full text-left p-0 bg-transparent border-none cursor-pointer hover:bg-neutral-100 hover:underline text-sm leading-8">Pillow</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- /Menu  -->
+}

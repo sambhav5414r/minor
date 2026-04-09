@@ -1,0 +1,187 @@
+<div class="min-h-screen bg-gray-50 py-10">
+  <div class="mx-auto max-w-[1200px] px-5">
+    
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <h1 class="text-4xl font-bold text-violet-900">Delivery Information</h1>
+      <p class="mt-3 text-gray-600">Everything you need to know about our delivery services</p>
+    </div>
+
+    <!-- Content Cards -->
+    <div class="rounded-2xl bg-white p-8 shadow-xl">
+      
+      <!-- List of Countries -->
+      <div *ngIf="pageType === 'countries'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Countries We Deliver To</h2>
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div *ngFor="let country of countries" class="flex items-center gap-3 rounded-lg bg-violet-50 p-4 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            <span class="text-2xl">{{country.flag}}</span>
+            <span class="font-medium text-gray-700">{{country.name}}</span>
+          </div>
+        </div>
+        <div class="mt-6 rounded-lg bg-amber-50 p-4">
+          <p class="text-sm text-gray-600">
+            <strong>Note:</strong> Delivery times may vary depending on the destination. 
+            Standard delivery takes 5-10 business days. Express delivery available for select countries.
+          </p>
+        </div>
+      </div>
+
+      <!-- Special Information -->
+      <div *ngIf="pageType === 'special-info'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Special Delivery Information</h2>
+        
+        <div class="space-y-4">
+          <div class="flex gap-4 rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:shadow-md">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-900 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-violet-900">Free Shipping</h3>
+              <p class="text-gray-600">Enjoy free shipping on all orders over $200. For orders below $200, a flat shipping fee of $15 applies.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:shadow-md">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-900 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-violet-900">Delivery Times</h3>
+              <p class="text-gray-600">Standard: 5-10 business days | Express: 2-5 business days | Same-day delivery available in select areas.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:shadow-md">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-900 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-violet-900">Order Tracking</h3>
+              <p class="text-gray-600">Track your order in real-time with our advanced tracking system. You'll receive updates via email and SMS.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:shadow-md">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-900 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-violet-900">Package Insurance</h3>
+              <p class="text-gray-600">All shipments are fully insured. In the rare event of loss or damage, we'll replace or refund your order immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restrictions -->
+      <div *ngIf="pageType === 'restrictions'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Delivery Restrictions</h2>
+        
+        <div class="space-y-4">
+          <div class="rounded-lg border-l-4 border-red-500 bg-red-50 p-4">
+            <h3 class="font-semibold text-red-700">Age Verification</h3>
+            <p class="text-gray-600">Some products may require age verification upon delivery. Please ensure someone 18+ is available to receive the package.</p>
+          </div>
+
+          <div class="rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4">
+            <h3 class="font-semibold text-amber-700">Restricted Areas</h3>
+            <p class="text-gray-600">We cannot deliver to PO Boxes, military bases, or certain remote locations. Contact our support for special arrangements.</p>
+          </div>
+
+          <div class="rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4">
+            <h3 class="font-semibold text-amber-700">Customs & Duties</h3>
+            <p class="text-gray-600">International orders may be subject to customs duties and taxes. These fees are the responsibility of the customer.</p>
+          </div>
+
+          <div class="rounded-lg border-l-4 border-violet-500 bg-violet-50 p-4">
+            <h3 class="font-semibold text-violet-700">Large Items</h3>
+            <p class="text-gray-600">Furniture and large home goods may require special handling and delivery arrangements. Additional fees may apply.</p>
+          </div>
+
+          <div class="rounded-lg border-l-4 border-violet-500 bg-violet-50 p-4">
+            <h3 class="font-semibold text-violet-700">Fragile Items</h3>
+            <p class="text-gray-600">Careful packaging is provided for fragile items. Please inspect your delivery and report any damage within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div *ngIf="pageType === 'payment'" class="space-y-6">
+        <h2 class="border-b-2 border-violet-900 pb-3 text-2xl font-bold text-violet-900">Payment Methods</h2>
+        
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div class="flex flex-col items-center rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968299.png" alt="Visa" class="mb-3 h-12">
+            <span class="font-medium text-gray-700">Visa</span>
+          </div>
+          <div class="flex flex-col items-center rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            <img src="https://cdn-icons-png.flaticon.com/512/349/349228.png" alt="Mastercard" class="mb-3 h-12">
+            <span class="font-medium text-gray-700">Mastercard</span>
+          </div>
+          <div class="flex flex-col items-center rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968144.png" alt="Apple Pay" class="mb-3 h-12">
+            <span class="font-medium text-gray-700">Apple Pay</span>
+          </div>
+          <div class="flex flex-col items-center rounded-lg bg-violet-50 p-6 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968267.png" alt="PayPal" class="mb-3 h-12">
+            <span class="font-medium text-gray-700">PayPal</span>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <div class="flex gap-4 rounded-lg bg-green-50 p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <h3 class="font-semibold text-green-800">Secure Payments</h3>
+              <p class="text-sm text-gray-600">All transactions are encrypted and secure. We never store your payment details.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 rounded-lg bg-blue-50 p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            <div>
+              <h3 class="font-semibold text-blue-800">Multiple Currencies</h3>
+              <p class="text-sm text-gray-600">Pay in your local currency. We accept USD, EUR, GBP, and more.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 rounded-lg bg-violet-50 p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <div>
+              <h3 class="font-semibold text-violet-800">Easy Refunds</h3>
+              <p class="text-sm text-gray-600">Full refunds within 30 days of purchase. Processed within 5-7 business days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Home -->
+    <div class="mt-10 text-center">
+      <a href="/home" class="inline-flex items-center gap-2 rounded-lg bg-violet-900 px-6 py-3 text-white transition-all duration-300 hover:bg-violet-700 hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+</div>
+

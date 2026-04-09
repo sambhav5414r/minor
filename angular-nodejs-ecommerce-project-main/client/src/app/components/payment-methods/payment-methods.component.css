@@ -1,0 +1,39 @@
+/* Custom styles to match theme */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.card-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.btn-amber:hover {
+  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+}
+
+.btn-violet {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+.btn-violet:hover {
+  background: linear-gradient(135deg, #6b21a8 0%, #5b21b6 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+

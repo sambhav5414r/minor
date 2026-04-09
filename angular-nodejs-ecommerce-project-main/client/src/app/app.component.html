@@ -1,0 +1,8 @@
+<!-- Header and navbar for non-admin routes -->
+<app-header *ngIf="!isAdminRoute()"></app-header>
+<app-navbar *ngIf="!isAdminRoute()"></app-navbar>
+
+<router-outlet></router-outlet>
+
+<!-- Footer for non-admin routes -->
+<app-footer *ngIf="!isAdminRoute()"></app-footer>
